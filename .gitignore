@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# The project uses pnpm (pnpm-lock.yaml)
+package-lock.json
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build outputs and caches
+build/
+dist/
+coverage/
+.react-router/
+.cache/
+.eslintcache
+*.tsbuildinfo
+extensions/*/generated/
+
+# Local databases
+*.sqlite
+*.sqlite-*
+*.db
+*.db-journal
+
+# Shopify local files
+.shopify/
+.shopify.lock
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+tmp/
+
+# IDE and local tool state
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

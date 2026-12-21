@@ -1,0 +1,27 @@
+{% comment %}
+  Partial COD: app embed that adds Full Prepaid / Partial COD options above the
+  cart page's checkout button. Only renders on the cart template. Partial COD
+  creates a Shopify draft order with a deposit (app proxy /apps/partial-cod).
+{% endcomment %}
+{% if template.name == 'cart' %}
+  {{ 'partial-cod.css' | asset_url | stylesheet_tag }}
+  <script type="application/json" id="partial-cod-config">
+    {
+      "proxyBase": "/apps/partial-cod",
+      "shopCurrency": {{ shop.currency | json }},
+      "moneyFormat": {{ shop.money_format | json }},
+      "loggedIn": {% if customer %}true{% else %}false{% endif %},
+      "loginUrl": {{ routes.account_login_url | append: '?return_url=' | append: routes.cart_url | json }}
+    }
+  </script>
+  <script src="{{ 'partial-cod-logic.js' | asset_url }}" defer></script>
+  <script src="{{ 'partial-cod.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Partial COD options",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}

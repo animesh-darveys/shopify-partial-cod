@@ -1,0 +1,23 @@
+packages:
+  - 'extensions/*'
+shamefullyHoist: true
+overrides:
+  '@graphql-tools/batch-execute@10': 10.3.1
+  # Windows Smart App Control blocks Rollup's unsigned native binary
+  # (@rollup/rollup-win32-x64-msvc). Use Rollup's WebAssembly build instead.
+  # Also used on Linux servers (works; builds are slightly slower). Production installs
+  # use this lockfile: see docs/PARTIAL_COD_IMPLEMENTATION_AND_DEPLOYMENT_GUIDE.md section 21.
+  rollup: npm:@rollup/wasm-node@^4
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/client': true
+  '@prisma/engines': true
+  core-js: false
+  esbuild: true
+  prisma: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@shopify/shopify-api@15.1.5'
+  - '@shopify/shopify-app-react-router@4.0.7'
+  - '@shopify/shopify-app-session-storage-prisma@11.0.7'
+  - '@shopify/shopify-app-session-storage@7.0.7'

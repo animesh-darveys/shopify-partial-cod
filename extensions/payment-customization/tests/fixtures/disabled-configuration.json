@@ -1,0 +1,22 @@
+{
+  "payload": {
+    "export": "cart-payment-methods-transform-run",
+    "target": "cart.payment-methods.transform.run",
+    "input": {
+      "paymentMethods": [
+        {
+          "id": "gid://shopify/PaymentCustomizationPaymentMethod/2",
+          "name": "Redeemable payment method"
+        }
+      ],
+      "paymentCustomization": {
+        "metafield": {
+          "value": "{\"hideStoreCredit\":false}"
+        }
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

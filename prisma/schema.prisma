@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// Partial COD: one row per deposit draft order created for a storefront cart.
+// Used to reuse open drafts, prevent duplicates, and track the resulting order
+// (advance verification, COD balance, cancellation/refunds).
+model PartialCodDraft {
+  id                 String    @id @default(cuid())
+  shop               String
+  sessionKey         String // sha256 of shop + cart token (or customer id)
+  fingerprint        String // sha256 of cart lines, currency, discounts, customer, percentage
+  status             String // ACTIVE | SUPERSEDED | EXPIRED | COMPLETED | INVALID | CANCELLED
+  draftOrderId       String    @unique
+  draftOrderName     String
+  invoiceUrl         String
+  currency           String
+  total              String // draft total (presentment currency), incl. shipping
+  advance            String // expected advance (display), % of subtotal
+  remaining          String // expected COD balance (display) = total - advance
+  advancePercentage  Int
+  shippingIncluded   Boolean   @default(false)
+  orderId            String?
+  // Added by 20261218150000_partial_cod_order_sync (all optional, additive).
+  subtotal           String? // eligible amount, presentment currency
+  eligibleAmount     String? // eligible amount in shop currency (COD limit + deposit base)
+  shopCurrency       String?
+  orderName          String?
+  financialStatus    String? // Shopify displayFinancialStatus
+  orderTotal         String? // shop currency, from the order
+  amountReceived     String? // shop currency, from the order
+  amountOutstanding  String? // shop currency, from the order (COD balance)
+  amountRefunded     String?
+  advanceVerified    Boolean?
+  balanceCollectedAt DateTime?
+  cancelledAt        DateTime?
+  lastSyncedAt       DateTime?
+  expiresAt          DateTime
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([shop, sessionKey, status])
+  @@index([shop, orderId])
+  @@index([shop, status, expiresAt])
+}
+
+// Per-session lock so concurrent requests can't create duplicate drafts.
+// Also used per order (sessionKey = hash of the order id) when recording COD.
+model PartialCodLock {
+  shop       String
+  sessionKey String
+  token      String
+  expiresAt  DateTime
+
+  @@id([shop, sessionKey])
+}
