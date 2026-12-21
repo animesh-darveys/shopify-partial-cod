@@ -1,0 +1,14 @@
+.pcod { margin: 0 0 16px; font: inherit; color: inherit; }
+.pcod-fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pcod-legend { font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85em; }
+.pcod-option { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #a1a1a1; border-radius: 8px; background: #fff; cursor: pointer; }
+.pcod-option.is-selected { border-color: #404040; box-shadow: 0 0 0 1px #404040; }
+.pcod-option input { margin-top: 3px; accent-color: #404040; }
+.pcod-option__body { display: grid; gap: 4px; }
+.pcod-option__title { font-weight: 600; }
+.pcod-option__desc, .pcod-note { font-size: 0.9em; opacity: 0.85; }
+.pcod-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #404040; color: #fff; font-size: 0.75em; font-weight: 500; vertical-align: middle; }
+.pcod-split { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.pcod-status { margin: 8px 0 0; font-size: 0.9em; }
+.pcod-error { margin: 8px 0 0; font-size: 0.9em; color: #b42318; }
+.pcod-option.is-disabled { cursor: not-allowed; opacity: 0.6; }

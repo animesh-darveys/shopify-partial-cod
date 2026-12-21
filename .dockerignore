@@ -1,0 +1,12 @@
+.cache
+.git
+.shopify
+.react-router
+build
+**/node_modules
+.env
+.env.*
+!.env.example
+**/*.sqlite
+**/*.sqlite-*
+**/*.log
